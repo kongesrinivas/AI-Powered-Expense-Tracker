@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Expense Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header>
+		<h1>AI Powered Expense Tracker</h1>
+		<p>Track your expenses and manage your spending</p>
+	</header>
+
+	<main>
+
+		<!-- Dashboard -->
+		<section class="dashboard">
+
+			<div class="card">
+				<h3>Total Expenses</h3>
+				<h2 id="totalExpenses">₹0</h2>
+			</div>
+
+			<div class="card">
+				<h3>Highest Spending Category</h3>
+				<h2 id="highestCategory">-</h2>
+			</div>
+
+		</section>
+
+		<!-- Add Expense Form -->
+		<section class="form-section">
+
+			<h2>Add Expense</h2>
+
+			<form id="expenseForm">
+
+				<label for="title">Title</label> <input type="text" id="title"
+					placeholder="Enter expense title" required> <label
+					for="amount">Amount</label> <input type="number" id="amount"
+					placeholder="Enter amount" min="0.01" step="0.01" required>
+
+				<label for="category">Category</label> <select id="category"
+					required>
+					<option value="">Select Category</option>
+					<option value="Food">Food</option>
+					<option value="Travel">Travel</option>
+					<option value="Shopping">Shopping</option>
+					<option value="Entertainment">Entertainment</option>
+					<option value="Health">Health</option>
+					<option value="Other">Other</option>
+				</select> <label for="expenseDate">Date</label> <input type="date"
+					id="expenseDate" required> <label for="description">Description</label>
+				<textarea id="description" placeholder="Enter description"></textarea>
+
+				<button type="submit">Add Expense</button>
+
+			</form>
+
+		</section>
+
+		<!-- Expense Table -->
+		<section class="table-section">
+
+			<h2>All Expenses</h2>
+
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Title</th>
+						<th>Amount</th>
+						<th>Category</th>
+						<th>Date</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+
+				<tbody id="expenseTableBody">
+				</tbody>
+			</table>
+
+		</section>
+
+		<!-- Expense Analytics -->
+		<section class="analytics-section">
+
+			<h2>Expense Analytics</h2>
+
+			<h3>Category-wise Expenses</h3>
+			<div id="categoryExpenses"></div>
+
+			<div style="max-width: 400px;">
+				<canvas id="categoryChart"></canvas>
+			</div>
+
+			<h3>Monthly Expenses</h3>
+			<div id="monthlyExpenses"></div>
+
+			<div style="max-width: 700px;">
+				<canvas id="monthlyChart"></canvas>
+			</div>
+
+		</section>
+
+		<!-- AI Assistant -->
+		<section class="ai-section">
+
+			<h2>AI Expense Assistant</h2>
+
+			<button type="button" id="analyzeButton">Analyze My Expenses
+			</button>
+
+			<p id="aiAnalysis"></p>
+
+			<label for="question">Ask a question</label> <input type="text"
+				id="question" placeholder="How much did I spend on food?">
+
+			<button type="button" id="askButton">Ask AI</button>
+
+			<p id="aiAnswer"></p>
+
+		</section>
+
+	</main>
+
+	<footer>
+		<p>AI Powered Expense Tracker</p>
+	</footer>
+
+	<script src="script.js"></script>
+
+</body>
+
+</html>
